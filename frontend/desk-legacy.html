@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>现场路线图册 · 旧版（格式 v1）</title>
+    <link rel="stylesheet" href="./desk.css">
+  </head>
+  <body>
+    <nav>
+      <a href="/">返回工作台</a>
+      · <a href="./desk.html">前往新版路线图册（版本 2）</a>
+    </nav>
+    <main>
+      <header>
+        <h1>现场路线图册 <span class="edition-badge edition-v1">旧版发布 · 格式 v1</span></h1>
+        <p>北岭步道 · 三段观察路线（旧格式保存查看顺序与请求读数）</p>
+        <p class="legacy-note" role="note">本页为旧发布兼容页：复跑结果仍按原格式写入原访问记录，可复核查看顺序与请求读数；不记录新版的“实际响应 / 可见”两个时点，也不能充当新版阶段证据。</p>
+        <button id="open" type="button">查看沿线剖面</button>
+        <p id="profile-status" role="status"></p>
+      </header>
+      <section id="profile" aria-label="沿线剖面"></section>
+      <section aria-labelledby="capture-title">
+        <h2 id="capture-title">访问测量（旧版记录）</h2>
+        <button id="capture-start" type="button">开始记录</button>
+        <button id="capture-stop" type="button" disabled>保存本次测量</button>
+        <p id="capture-status" role="status"></p>
+      </section>
+      <section aria-labelledby="review-title">
+        <h2 id="review-title">访问复核</h2>
+        <div id="measurements"></div>
+        <div id="review-result" role="status"></div>
+      </section>
+    </main>
+    <script type="module" src="./desk-legacy.js"></script>
+  </body>
+</html>

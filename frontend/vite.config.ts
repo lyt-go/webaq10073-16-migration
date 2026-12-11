@@ -24,6 +24,7 @@ export default defineConfig({
       input: {
         app: 'index.html',
         desk: 'desk.html',
+        deskLegacy: 'desk-legacy.html',
         auditLab: 'audit-lab.html',
         chunkTrials: 'chunk-trials.html',
       },

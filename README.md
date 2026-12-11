@@ -40,9 +40,42 @@ npm run build
 
 生产预览运行 `npm run preview`。首页可前往路线图册、产物取证与预算复核或分包方案实测。
 
-- 路线图册可分别打开三段剖面并核对浏览器加载记录。
+- 路线图册（[`frontend/desk.html`](frontend/desk.html)，版本 2）可分别打开三段剖面并核对浏览器加载记录；北坡高程图的每个阶段分别记录“实际接收到响应”和“画面可见”两个时点，并标明本次是实际传输还是缓存 / 同页复用。
+- 旧版发布保留在 [`frontend/desk-legacy.html`](frontend/desk-legacy.html)（格式 v1，仅保存查看顺序与请求读数），与新版从同一条旧北坡测量分别复跑，形成两份互不覆盖的独立依据。
 - 产物取证与预算复核可读取当前构建资源和页面请求记录。
 - 分包方案实测可运行依赖路径、产物差异、双语交接、分段报告和制品摘要五种场景。运行记录包含实际浏览器传输字节和业务结果，可选择一笔记录按预算签发并下载回执。
+
+## 路线图册版本迁移（v1 → v2）
+
+- 旧版记录键 `bundle-audit-desk:route-visits` 仍是 v1 数组，只由旧版兼容页
+  [`desk-legacy.js`](frontend/desk-legacy.js) / [`desk-legacy-measurements.js`](frontend/desk-legacy-measurements.js)
+  读写；迁移过程不修改、不删除原记录。
+- 版本 2 台账键 `bundle-audit-desk:route-visits-v2` 为
+  `{ schemaVersion:2, migratedAt, legacy:[v1 原记录的只读快照], records:[v2 记录] }`。
+  打开新版页面时幂等迁移：旧记录以 `format:1` + `migratedFrom` 快照保留原查看顺序，
+  绝不补造新版时点；旧标签之后新保存的 v1 记录也会在读取 / `storage` 事件时补迁。
+- v2 记录（`format:2`）在原 `views` / `resources` 之外增加：
+  - `stages[]`：每个路段阶段的 `requestedAt / responseAt / visibleAt`（相对采集开始的毫秒）
+    与对应 `ResourceTiming` 快照；高程图阶段另有
+    `network: 'transfer' | 'cache' | 'memory-cache' | 'revalidated'`、
+    `reused`、`transferBytes`，可区分真实传输与缓存复用、同页二次打开无新增网络。
+  - `previousId`（直接复跑来源）与 `rootId`（沿谱系上溯到的原始北坡访问）。
+  - `evidence` 汇总：是否取得北坡高程图两项时点、是否有本次实际传输、是否缓存复用。
+- 查看已保存记录的“查看请求明细”只渲染存储数据，不创建 `Image`、不重新访问旧图片；
+  旧版明细保持原渲染。
+- 阶段对照与领用台账键 `bundle-audit-desk:stage-reviews-v2`：
+  对照按原始 `rootRecordId` 发起，门槛分“阶段时点可见”和“要求本次实际传输”两档；
+  领用按 `evidenceId` 钉住具体补件（`applied → claimed → confirmed / terminated`），
+  一次对照同时只有一笔在办领用；改用晚到补件必须先终止原领用，
+  原领用的 `snapshot` / `retainedReadings`（含两项时点）永久保留，
+  并记录 `switchFromClaimId` / `supersededByClaimId`。
+  旧版 v1 记录不能被领用为新版阶段证据；缓存复用证据可通过时点复核，
+  但不能通过要求实际传输的复核。
+- 页面暴露 `window.__routeDesk`（`listRecords / migrate / evaluate /
+  createComparison / applyClaim / advanceClaim / terminateClaim / switchClaim / runReview`）
+  供跨标签与自动化核验；记录行带 `data-record-id`，对照卡片带 `data-comparison-id`。
+- 自测：`cd frontend && npm run build`；起服务后用 Playwright 多标签复跑北坡流程，
+  断言三个 localStorage 键、网络请求计数与跨重开后的领用钉住关系。
 
 ## 业务模块
 

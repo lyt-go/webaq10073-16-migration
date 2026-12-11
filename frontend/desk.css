@@ -29,4 +29,72 @@ button[aria-pressed="true"] { background: #235e52; color: white; }
 img { display: block; max-width: 100%; }
 .profile-detail { margin-top: 1rem; }
 .profile-detail:empty { display: none; }
-.measurement-row { border-top: 1px solid #cadbd3; padding: .6rem 0; }
+.measurement-row { border-top: 1px solid #cadbd3; padding: .6rem 0; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.measurement-row > button { margin-left: .2rem; }
+.format-badge { display: inline-block; font-size: .75rem; font-weight: 700; border-radius: 999px; padding: .05rem .5rem; margin-right: .4rem; letter-spacing: .04em; }
+.format-v2 { background: #1d6f5c; color: #fff; }
+.format-v1 { background: #e7e2d3; color: #6b5d2f; border: 1px solid #c9bd93; }
+.edition-badge { font-size: .8rem; font-weight: 600; border-radius: 999px; padding: .1rem .6rem; vertical-align: middle; }
+.edition-v2 { background: #1d6f5c; color: #fff; }
+.edition-v1 { background: #efe7cf; color: #6b5d2f; border: 1px solid #c9bd93; }
+.migration-note, .legacy-note { font-size: .88rem; color: #4a5d57; background: #f2f7f4; border-left: 3px solid #235e52; padding: .45rem .7rem; border-radius: .3rem; }
+.legacy-note { border-left-color: #b08d2e; background: #faf6e8; color: #6b5d2f; }
+.muted { color: #667; font-size: .85rem; }
+.warn-text { color: #9a4b12; }
+.record-lineage { font-size: .88rem; color: #3c534d; }
+.evidence-verdict { padding: .4rem .6rem; border-radius: .35rem; font-size: .92rem; }
+.evidence-verdict.pass { background: #e4f3ec; color: #175c46; border: 1px solid #9bd3bd; }
+.evidence-verdict.fail { background: #fdeee8; color: #8a3318; border: 1px solid #f0b8a3; }
+.stage-timeline, .pinned-times { padding-left: 1.2rem; }
+.stage-item { margin-bottom: .45rem; font-size: .92rem; }
+.network-badge { font-size: .8rem; font-weight: 600; border-radius: .3rem; padding: .05rem .4rem; }
+.tone-transfer { background: #dff0e8; color: #145c43; }
+.tone-cache { background: #f3ecd6; color: #7a5d12; }
+.tone-unknown { background: #eceff1; color: #546e7a; }
+.stage-timing { font-size: .85rem; margin-top: .25rem; color: #33504a; }
+.elevation-chart { margin: .5rem 0; border: 1px solid #cadbd3; border-radius: .4rem; background: #fff; }
+.chart-loading { color: #667; }
+.capability-list { display: flex; flex-wrap: wrap; gap: .35rem; margin: .4rem 0; }
+.capability { font-size: .78rem; border: 1px solid #b7cfc5; border-radius: 999px; padding: .08rem .55rem; background: #f6faf7; color: #2c574c; }
+.capability-cannot-stage { border-color: #d8b98a; background: #faf3e3; color: #7a5d12; }
+.resource-list { font-size: .85rem; }
+.claim-evidence-button { background: #e8f2ee; }
+
+/* 阶段对照与领用 */
+.comparison-form { display: flex; flex-wrap: wrap; gap: .7rem; align-items: end; margin: .6rem 0; }
+.comparison-form label { font-size: .88rem; display: flex; flex-direction: column; gap: .2rem; }
+.comparison-form select, .evidence-select, .claim-reason, input[type="text"] { font: inherit; border: 1px solid #9db8ae; border-radius: .35rem; padding: .25rem .45rem; background: #fff; max-width: 100%; }
+.ledger-status { min-height: 1.3em; font-size: .9rem; width: 100%; }
+.ledger-status.ok { color: #175c46; }
+.ledger-status.error { color: #8a3318; font-weight: 600; }
+.comparison-card { border: 1px solid #cadbd3; border-radius: .6rem; padding: .8rem 1rem; margin: .8rem 0; background: #fcfefd; }
+.comparison-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; border-bottom: 1px dashed #cadbd3; padding-bottom: .5rem; margin-bottom: .5rem; }
+.comparison-title { font-size: 1.05rem; margin: 0; }
+.requirement-badge, .status-badge { font-size: .78rem; border-radius: 999px; padding: .08rem .6rem; font-weight: 600; }
+.req-visibility { background: #e3edf7; color: #274d7a; }
+.req-transfer { background: #fdeee8; color: #8a3318; }
+.status-open { background: #eef1f2; color: #455a64; }
+.status-accepted { background: #dff0e8; color: #145c43; }
+.root-trace { font-size: .88rem; }
+.rerun-group { border-radius: .4rem; padding: .4rem .6rem; margin: .35rem 0; }
+.rerun-legacy { background: #faf6e8; border: 1px solid #e3d6a8; }
+.rerun-v2 { background: #eef7f3; border: 1px solid #bfe0d3; }
+.rerun-line { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; padding: .15rem 0; }
+.capability-text { color: #51675f; font-size: .82rem; width: 100%; }
+.link-button { background: none; border: none; color: #235e52; text-decoration: underline; padding: 0; margin: 0; font-size: .85rem; }
+.claim-block { border-top: 1px dashed #cadbd3; margin-top: .6rem; padding-top: .6rem; }
+.pinned-claim { border: 1px solid #9bd3bd; background: #f2faf7; border-radius: .5rem; padding: .55rem .7rem; margin-bottom: .5rem; }
+.pinned-claim.state-terminated { border-color: #d8b98a; background: #faf6e8; }
+.claim-actions, .switch-row, .review-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .35rem 0; }
+.primary-button { background: #235e52; color: #fff; border-color: #235e52; }
+.danger-button { background: #fbeee8; border-color: #b5532f; color: #8a3318; }
+.review-button.strict { border-color: #b5532f; color: #8a3318; background: #fdf3ef; }
+.review-run { border-radius: .4rem; padding: .35rem .55rem; margin: .3rem 0; font-size: .88rem; }
+.review-run.pass { background: #e4f3ec; border: 1px solid #9bd3bd; }
+.review-run.fail { background: #fdeee8; border: 1px solid #f0b8a3; }
+.review-reasons { margin: .2rem 0 0; }
+.claim-history { margin-top: .5rem; font-size: .86rem; }
+.claim-history-list { padding-left: 1.2rem; }
+.claim-log { font-size: .85rem; padding-left: 1.2rem; }
+.claim-log-item.state-terminated { color: #7a5d12; }
+.section-hint { font-size: .9rem; color: #4a5d57; }

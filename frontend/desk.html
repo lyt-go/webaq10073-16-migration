@@ -3,15 +3,23 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>现场路线图册</title>
+    <title>现场路线图册 · 版本 2</title>
     <link rel="stylesheet" href="./desk.css">
   </head>
   <body>
-    <nav><a href="/">返回工作台</a></nav>
+    <nav>
+      <a href="/">返回工作台</a>
+      · <a href="./desk-legacy.html">旧版兼容页（格式 v1）</a>
+    </nav>
     <main>
       <header>
-        <h1>现场路线图册</h1>
-        <p>北岭步道 · 三段观察路线</p>
+        <h1>现场路线图册 <span class="edition-badge edition-v2">现用发布 · 格式 v2</span></h1>
+        <p>北岭步道 · 三段观察路线：区分实际响应与画面可见两个时点</p>
+        <p class="migration-note" role="note">
+          现用访问记录已迁移到版本 2：旧格式原记录与查看顺序原样保留、仍可复核；
+          版本 2 为每个路段阶段记录“实际接收到响应”和“画面可见”两个时点，
+          并标明图片是本次实际传输还是缓存复用。查看已保存明细不会重新访问旧图片。
+        </p>
         <button id="open" type="button">查看沿线剖面</button>
         <p id="profile-status" role="status"></p>
       </header>
@@ -26,6 +34,29 @@
         <h2 id="review-title">访问复核</h2>
         <div id="measurements"></div>
         <div id="review-result" role="status"></div>
+      </section>
+      <section id="stage-review" aria-labelledby="stage-review-title">
+        <h2 id="stage-review-title">阶段对照与领用</h2>
+        <p class="section-hint">
+          从同一条旧北坡测量发起不同版本的复跑，各自形成独立依据；
+          领用按补件编号钉住证据，可领取、确认、终止或改用晚到补件。
+        </p>
+        <form id="comparison-form" class="comparison-form">
+          <label for="comparison-root">原始北坡测量
+            <select id="comparison-root" name="rootRecordId"></select>
+          </label>
+          <label for="comparison-requirement">复核门槛
+            <select id="comparison-requirement" name="requirement">
+              <option value="visibility">阶段时点可见（响应 + 可见两项）</option>
+              <option value="transfer">要求本次实际传输（缓存复用不通过）</option>
+            </select>
+          </label>
+          <button type="submit">发起阶段对照</button>
+          <p id="review-ledger-status" class="ledger-status" role="status"></p>
+        </form>
+        <div id="comparison-list"></div>
+        <h3>领用台账</h3>
+        <ul id="claim-log" class="claim-log"></ul>
       </section>
     </main>
     <script type="module" src="./desk.js"></script>
